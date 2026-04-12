@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMF Management System</title>
+
+
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.datatables.net/v/dt/dt-2.3.6/datatables.min.css" rel="stylesheet" integrity="sha384-kl/GL6Bf/pDfgmgFKZ4XzwANesvO6EBSlfZFyztPhoFTDcL7H8rdOAYRXwGyOfCK" crossorigin="anonymous">
+  <script src="https://cdn.datatables.net/v/dt/dt-2.3.6/datatables.min.js" integrity="sha384-18AyDs6cawP/DD9zgSqUrUeo+moSbSkFr4pe43ttGuiPDGYQitDsvTjtrDnVzrZg" crossorigin="anonymous"></script>
+
+  
+  <style>
+    body {
+      background-color: #343a40; 
+      color: white;
+    }
+    #sidebar {
+      min-height: 100vh;
+      width: max-content;
+      background-color: #495057; 
+    }
+    .nav-link {
+      color: white; 
+    }
+    .nav-link.active {
+      background-color: #007bff; 
+      color: white; 
+    }
+    .content-area {
+      padding: 20px;
+      width: 100%;
+    }
+
+    h3{
+      padding: 10px;
+    }
+    td{
+        align-content:left;
+    }
+
+
+    label{
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+
+
+    #performerTable_wrapper table.dataTable {
+      border-radius: 10px; 
+      overflow: hidden;
+    }
+
+
+
+
+    .tablecontainer{
+        background-color: #495057;
+        box-shadow: 10px 10px 10px 10px 5px black;
+        padding: 20px;
+        border-radius: 10px;        
+    }
+
+
+    table.dataTable thead th, table.dataTable tbody td ,table.dataTable tbody tr{
+        color: white !important;
+    }
+
+    
+
+    table.dataTable thead th {
+        background-color: #6c757d;
+    }
+
+
+    table.dataTable tbody tr {
+      border: none;
+        background-color: #495057;
+    }
+
+
+    table.dataTable tbody td{
+        background-color: #3e444a;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+
+  <div class="d-flex">
+    <div id="sidebar" class="p-3">
+      <h3>Menu</h3>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a id="home" class="nav-link " href="./index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a id="managePerformers" class="nav-link active" href="./performers.html">Manage Performers</a>
+        </li>
+        <li class="nav-item">
+           <a class="nav-link " href="./ranking.html">View Rankings</a>
+        </li>
+      </ul>
+    </div>
+
+
+
+
+
+
+    <div class="content-area bg-dark">
+
+        <div style="flex: right;">
+            <button id="addPerformerBtn" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#performerInfoFillin">Add Performer</button>
+        </div>
+
+
+        <div class="tablecontainer">
+            <table id="performerTable" class="table row-border dark table-striped" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Performer ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Category</th>
+                        <th>People Number</th>
+                        <th>Rating</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+
+
+
+
+
+        <!-- Bootstrap modal: Add / Edit Performer -->
+        <div class="modal fade" id="performerInfoFillin" data-bs-theme="dark" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="performerInfoFillinLabel">Add Performer</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="performerForm">
+                            <div class="mb-3">
+                                <label for="newName" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="performerName" name="name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="newAge" class="form-label">Genre</label>
+                                <input type="text" class="form-control" id="performerGenre" name="genre">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="newCategory" class="form-label">Category</label>
+                                <input type="text" class="form-control" id="newCat" name="cat">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="newPplNum" class="form-label">People Number</label>
+                                <input type="text" class="form-control" id="newPplNum" name="PplNum">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="newScore" class="form-label">Score</label>
+                                <input type="text" class="form-control" id="newScore" name="score">
+                            </div>
+
+                        </form>
+
+
+                    </div>
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="savePerformerBtn">Save</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="modal fade" id="performerInfoFillin" data-bs-theme="light" tabindex="-1" aria-labelledby="performerInfoFillinLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="performerInfoFillinLabel">Edit Performer</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+
+
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="savePerformerBtn">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <script>
+        const table = new DataTable('#performerTable');
+    document.addEventListener('DOMContentLoaded', function() {
+        sendMessage(); 
+    });
+    
+      function sendMessage() {
+        window.cppBridge.send(0);
+        console.log("hi")
+    }
+
+    window.cppBridge.onResponse((data) => {
+        d=JSON.parse(data);
+        btn = "<button perfID='"+ d.id +"' class='btn btn-sm btn-secondary'>Edit</button>"
+        addNewRow(d.id,d.name,d.age,d.category,d.score,d.pplnum,btn);
+
+        console.log(d); 
+    });
+    
+
+
+
+function addNewRow(a,b,c,d,e,f,g) {
+    table.row
+        .add([
+            a,
+            b,
+            c,
+            d,
+            e,
+            f,
+            g
+        ])
+        .draw(false);
+}
+
+
+
+
+
+
+        </script>
+
+
+
+
+</body>
+
+
+
+
+</html>
